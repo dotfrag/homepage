@@ -1,0 +1,8 @@
+{
+  "astro": {},
+  "proseWrap": "always",
+  "sortPackageJson": false,
+  "sortImports": {},
+  "sortTailwindcss": {},
+  "ignorePatterns": ["catppuccin-mocha.json", "pnpm-lock.yaml"]
+}
