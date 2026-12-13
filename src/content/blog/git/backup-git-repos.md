@@ -13,12 +13,11 @@ git clone --mirror git@github.com:username/repo.git
 
 ## Script
 
-This is a script that I often use to backup my git repositories. I'm using `gh`
-tool to get a list of all my repositories on GitHub. You can adjust it
-accordingly to match other git hosting services.
+This is a script that I often use to backup my git repositories. I'm using `gh` tool to get a list
+of all my repositories on GitHub. You can adjust it accordingly to match other git hosting services.
 
-Of course, as per the usual backup guidelines, it is ideal to archive, compress,
-and save the output file on cloud and offline storage.
+Of course, as per the usual backup guidelines, it is ideal to archive, compress, and save the output
+file on cloud and offline storage.
 
 ```bash
 #!/bin/bash

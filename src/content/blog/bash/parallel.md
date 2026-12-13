@@ -6,9 +6,8 @@ description: "Run commands in parallel"
 
 ## Native parallelism in bash
 
-In the following example, we are invoking multiple subshells using `()` in
-background using `&`,and waiting for them finish using `wait`. Then we continue
-execution normally.
+In the following example, we are invoking multiple subshells using `()` in background using `&`,and
+waiting for them finish using `wait`. Then we continue execution normally.
 
 ```bash
 #!/bin/bash

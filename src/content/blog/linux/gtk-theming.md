@@ -15,9 +15,9 @@ The common directories used by GTK for theming are:
 
 ### Cursors
 
-For cursors, you can use the `~/.icons` directory without any additional setup.
-If you want to use the `~/.local/share/icons` directory, you might need to set
-the `XCURSORS_PATH` environment variable like so:
+For cursors, you can use the `~/.icons` directory without any additional setup. If you want to use
+the `~/.local/share/icons` directory, you might need to set the `XCURSORS_PATH` environment variable
+like so:
 
 ```shell
 export XCURSOR_PATH=/usr/share/icons:$XDG_DATA_HOME/icons
@@ -25,8 +25,7 @@ export XCURSOR_PATH=/usr/share/icons:$XDG_DATA_HOME/icons
 
 ## Commands
 
-If you are on Gnome, you can activate a theme from Gnome settings or Gnome tweak
-tool.
+If you are on Gnome, you can activate a theme from Gnome settings or Gnome tweak tool.
 
 If you are on a different WM, you have to run the following commands on startup:
 
@@ -60,8 +59,7 @@ gtk-icon-theme-name = Papirus
 gtk-font-name = 'Open Sans 11'
 ```
 
-If you are on sway, you might also need to configure the cursor theme in sway
-config:
+If you are on sway, you might also need to configure the cursor theme in sway config:
 
 ```text
 seat seat0 xcursor_theme 'catppuccin-macchiato-dark-cursors'

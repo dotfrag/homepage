@@ -3,17 +3,15 @@ title: "Watch for file or directory changes and run command"
 pubDate: 2025-09-25
 ---
 
-Using [entr](https://github.com/eradman/entr) and
-[fd](https://github.com/sharkdp/fd) (or find), the following script will watch
-for file or directory changes and run a command.
+Using [entr](https://github.com/eradman/entr) and [fd](https://github.com/sharkdp/fd) (or find), the
+following script will watch for file or directory changes and run a command.
 
 Usage:
 
-- `fwatch file_name`: watches the file, if it's an executable, run it, otherwise
-  cat it
+- `fwatch file_name`: watches the file, if it's an executable, run it, otherwise cat it
 - `fwatch file_name command`: watches the file and runs the command
-- `fwatch dir_name command`: watches the directory and runs the command (will
-  not work for files added after the script is started)
+- `fwatch dir_name command`: watches the directory and runs the command (will not work for files
+  added after the script is started)
 - you can expand the "magic" section to add more file extension preset commands
 
 ```bash

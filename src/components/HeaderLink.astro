@@ -10,11 +10,13 @@ const isActive = href === pathname || href === `/${subpath?.[0] || ""}`;
 ---
 
 <a
-	href={href}
-	class:list={[
-		"hover:bg-surface-1 rounded-md p-2 transition",
-		className,
-		{ "bg-surface-0": isActive },
-	]}
-	{...props}><slot /></a
+  href={href}
+  class:list={[
+    "hover:bg-surface-1 rounded-md p-2 transition",
+    className,
+    { "bg-surface-0": isActive },
+  ]}
+  {...props}
 >
+  <slot />
+</a>

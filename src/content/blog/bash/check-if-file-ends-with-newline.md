@@ -3,8 +3,7 @@ title: "Check if a file ends with newline"
 pubDate: 2025-09-24
 ---
 
-The following command will return 1 if the file ends with a newline, and 0
-otherwise:
+The following command will return 1 if the file ends with a newline, and 0 otherwise:
 
 ```bash
 tail -c1 <file> | wc -l

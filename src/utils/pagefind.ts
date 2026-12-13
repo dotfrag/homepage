@@ -3,6 +3,7 @@
 
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+
 import type { AstroIntegration } from "astro";
 import { createIndex } from "pagefind";
 import sirv from "sirv";

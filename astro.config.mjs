@@ -1,9 +1,9 @@
-// @ts-check
-import { defineConfig } from "astro/config";
 import mdx from "@astrojs/mdx";
 import sitemap from "@astrojs/sitemap";
 import tailwindcss from "@tailwindcss/vite";
 import icon from "astro-icon";
+// @ts-check
+import { defineConfig } from "astro/config";
 
 import syntaxTheme from "./catppuccin-mocha.json";
 import pagefind from "./src/utils/pagefind";

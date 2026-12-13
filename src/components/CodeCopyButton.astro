@@ -3,57 +3,51 @@ import { Icon } from "astro-icon/components";
 ---
 
 <template id="copy-button">
-	<button
-		data-name="code-copy-button"
-		type="button"
-		class="grid-template-stack bg-base/75 border-subtext-1/50 hover:border-subtext-1/75 hover:bg-surface-1/75 group/icon absolute top-3 right-3 grid cursor-pointer rounded-md border p-1 group-hover:grid lg:hidden"
-	>
-		<Icon
-			name="code-copy"
-			size="24"
-			class="grid-area-stack text-text/75 group-hover/icon:text-text"
-		/>
-		<Icon
-			name="code-copied"
-			size="24"
-			class="grid-area-stack text-green hidden"
-		/>
-	</button>
+  <button
+    data-name="code-copy-button"
+    type="button"
+    class="grid-template-stack bg-base/75 border-subtext-1/50 hover:border-subtext-1/75 hover:bg-surface-1/75 group/icon absolute top-3 right-3 grid cursor-pointer rounded-md border p-1 group-hover:grid lg:hidden"
+  >
+    <Icon
+      name="code-copy"
+      size="24"
+      class="grid-area-stack text-text/75 group-hover/icon:text-text"
+    />
+    <Icon name="code-copied" size="24" class="grid-area-stack text-green hidden" />
+  </button>
 </template>
 
 <script>
-	const codeBlocks = document.querySelectorAll(".astro-code");
-	for (const codeBlock of codeBlocks) {
-		// const wrapper = document.createElement("div");
-		// wrapper.classList.add("relative", "group");
-		// codeBlock.replaceWith(wrapper);
-		// wrapper.appendChild(codeBlock);
-		const wrapper = codeBlock.parentElement;
+  const codeBlocks = document.querySelectorAll(".astro-code");
+  for (const codeBlock of codeBlocks) {
+    // const wrapper = document.createElement("div");
+    // wrapper.classList.add("relative", "group");
+    // codeBlock.replaceWith(wrapper);
+    // wrapper.appendChild(codeBlock);
+    const wrapper = codeBlock.parentElement;
 
-		const button = (
-			document.getElementById("copy-button") as HTMLTemplateElement
-		)?.content.cloneNode(true);
-		wrapper?.append(button);
+    const button = (
+      document.getElementById("copy-button") as HTMLTemplateElement
+    )?.content.cloneNode(true);
+    wrapper?.append(button);
 
-		wrapper?.lastElementChild?.addEventListener("click", async (e) => {
-			const pre = (e.target as HTMLElement).closest(".group");
-			const btn = wrapper?.querySelector(
-				'[data-name="code-copy-button"]',
-			) as HTMLButtonElement;
-			const copyBtn = wrapper?.querySelector('[data-icon="code-copy"]');
-			const copiedBtn = wrapper?.querySelector('[data-icon="code-copied"]');
-			const code = pre?.querySelector("code")?.textContent?.replace(/\n$/, "");
-			await navigator.clipboard.writeText(code!);
-			btn.classList.remove("border-subtext-1/50", "hover:border-subtext-1/75");
-			btn.classList.add("border-green/50", "hover:border-green/75");
-			copyBtn?.classList.add("hidden");
-			copiedBtn?.classList.remove("hidden");
-			setTimeout(() => {
-				btn.classList.remove("border-green/50", "hover:border-green/75");
-				btn.classList.add("border-subtext/50", "hover:border-subtext-1/75");
-				copiedBtn?.classList.add("hidden");
-				copyBtn?.classList.remove("hidden");
-			}, 1500);
-		});
-	}
+    wrapper?.lastElementChild?.addEventListener("click", async (e) => {
+      const pre = (e.target as HTMLElement).closest(".group");
+      const btn = wrapper?.querySelector('[data-name="code-copy-button"]') as HTMLButtonElement;
+      const copyBtn = wrapper?.querySelector('[data-icon="code-copy"]');
+      const copiedBtn = wrapper?.querySelector('[data-icon="code-copied"]');
+      const code = pre?.querySelector("code")?.textContent?.replace(/\n$/, "");
+      await navigator.clipboard.writeText(code!);
+      btn.classList.remove("border-subtext-1/50", "hover:border-subtext-1/75");
+      btn.classList.add("border-green/50", "hover:border-green/75");
+      copyBtn?.classList.add("hidden");
+      copiedBtn?.classList.remove("hidden");
+      setTimeout(() => {
+        btn.classList.remove("border-green/50", "hover:border-green/75");
+        btn.classList.add("border-subtext/50", "hover:border-subtext-1/75");
+        copiedBtn?.classList.add("hidden");
+        copyBtn?.classList.remove("hidden");
+      }, 1500);
+    });
+  }
 </script>
